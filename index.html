@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Голубок</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="preload" href="assets/golubok.svg?v=4" as="image">
   <link rel="preload" href="assets/golubok-small.svg?v=4" as="image">
-  <link rel="stylesheet" href="site.css?v=29">
-  <script src="site.js?v=29" defer></script>
+  <link rel="stylesheet" href="site.css?v=31">
+  <script src="site.js?v=31" defer></script>
   <noscript><style>.opening .brand, html.opening .caption, html.opening .blur, html.opening .more { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
@@ -28,11 +29,11 @@
           <a data-section="how">принцип работы</a>
           <a data-section="benefits">преимущества</a>
           <a data-section="faq">вопросы</a>
-          <a data-section="buy">купить</a>
+          <a data-section="buy">заказать</a>
         </nav>
       </div>
       <p class="caption">персональный проводник</p>
-      <a class="more" href="#travel">
+      <a class="more" href="#about">
         <span class="more-label">подробнее</span>
         <span class="arrow" aria-hidden="true">
           <svg width="14" height="27" viewBox="0 0 14 27" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -135,6 +136,32 @@
         </div>
       </div>
     </section>
+    <section class="order" id="buy" aria-labelledby="order-heading">
+      <div class="order-stage">
+        <h2 class="order-heading" id="order-heading">заказать</h2>
+        <article class="order-card" aria-labelledby="order-product">
+          <div class="order-card-content">
+            <div>
+              <h3 id="order-product">Голубок</h3>
+              <p>Персональный проводник</p>
+            </div>
+            <div>
+              <p class="order-price">12 000 руб</p>
+              <button class="order-button" type="button" aria-controls="order-status">заказать</button>
+              <p class="order-status" id="order-status" role="status"></p>
+            </div>
+          </div>
+          <video class="order-pigeon" data-src="assets/walk-white.mp4" poster="assets/walk.jpg"
+                 muted playsinline preload="auto" aria-hidden="true"></video>
+        </article>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <a class="footer-home" href="#intro" aria-label="Голубок — в начало страницы">
+      <img src="assets/golubok.svg?v=4" alt="">
+    </a>
+    <p>Асанова Дарья<br>Олег Пащенко</p>
+  </footer>
 </body>
 </html>

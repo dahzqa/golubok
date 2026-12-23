@@ -42,6 +42,13 @@ const benefitsStage = benefits.querySelector('.benefits-stage');
 const benefitsList = benefits.querySelector('.benefits-list');
 const faq = document.querySelector('.faq');
 const faqItems = [...faq.querySelectorAll('.faq-item')];
+const order = document.querySelector('.order');
+const orderStage = order.querySelector('.order-stage');
+const orderCard = order.querySelector('.order-card');
+const orderContent = order.querySelector('.order-card-content');
+const orderFilm = order.querySelector('.order-pigeon');
+const orderButton = order.querySelector('.order-button');
+const orderStatus = order.querySelector('.order-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
@@ -83,23 +90,33 @@ function setStepsPlayback(active) {
   typeStepsPhrase();
 }
 
-benefitsStage.addEventListener('pointermove', event => {
-  if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-  const bounds = benefitsStage.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  benefitsList.style.setProperty('--benefits-panel-x', `${x * 28}px`);
-  benefitsList.style.setProperty('--benefits-panel-y', `${y * 22}px`);
-  benefitsList.style.setProperty('--benefits-tilt-x', `${-y * 11}deg`);
-  benefitsList.style.setProperty('--benefits-tilt-y', `${x * 11}deg`);
-  benefitsList.style.setProperty('--benefits-scale', '1.025');
-});
-benefitsStage.addEventListener('pointerleave', () => {
-  benefitsList.style.removeProperty('--benefits-panel-x');
-  benefitsList.style.removeProperty('--benefits-panel-y');
-  benefitsList.style.removeProperty('--benefits-tilt-x');
-  benefitsList.style.removeProperty('--benefits-tilt-y');
-  benefitsList.style.removeProperty('--benefits-scale');
+function addPanelParallax(stage, panel, isReady = () => true) {
+  function reset() {
+    for (const property of ['--panel-x', '--panel-y', '--panel-tilt-x', '--panel-tilt-y', '--panel-scale']) {
+      panel.style.removeProperty(property);
+    }
+  }
+
+  stage.addEventListener('pointermove', event => {
+    if (!pointerMotion.matches || event.pointerType !== 'mouse' || !isReady()) return;
+    const bounds = stage.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    panel.style.setProperty('--panel-x', `${x * 28}px`);
+    panel.style.setProperty('--panel-y', `${y * 22}px`);
+    panel.style.setProperty('--panel-tilt-x', `${-y * 11}deg`);
+    panel.style.setProperty('--panel-tilt-y', `${x * 11}deg`);
+    panel.style.setProperty('--panel-scale', '1.025');
+  });
+  stage.addEventListener('pointerleave', reset);
+  pointerMotion.addEventListener('change', reset);
+  return reset;
+}
+
+addPanelParallax(benefitsStage, benefitsList);
+const resetOrderParallax = addPanelParallax(orderStage, orderCard, () => orderCard.classList.contains('is-ready'));
+orderButton.addEventListener('click', () => {
+  orderStatus.textContent = 'Демо. Заказ не оформлен, оплаты нет.';
 });
 
 function setBrandMenu(open) {
@@ -300,6 +317,13 @@ function startCollage() {
   setTimeout(showNext, 420);
 }
 
+function scrubWalk(video, progress, shouldLoad) {
+  if (shouldLoad && !video.hasAttribute('src')) video.src = video.dataset.src;
+  if (!Number.isFinite(video.duration)) return;
+  const time = Math.max(0, video.duration - 0.05) * progress;
+  if (Math.abs(video.currentTime - time) > 0.02) video.currentTime = time;
+}
+
 function updateScroll() {
   scrollFrame = 0;
   const height = intro.clientHeight;
@@ -327,13 +351,7 @@ function updateScroll() {
   about.style.setProperty('--question-stroke', String(0.29 * lighten));
   about.style.setProperty('--details-opacity', String(details));
   about.style.setProperty('--walk-progress', String(walk));
-  if (!still && aboutTop < height * 0.5 && !pigeonFilm.hasAttribute('src')) {
-    pigeonFilm.src = pigeonFilm.dataset.src;
-  }
-  if (Number.isFinite(pigeonFilm.duration)) {
-    const time = Math.max(0, pigeonFilm.duration - 0.05) * walk;
-    if (Math.abs(pigeonFilm.currentTime - time) > 0.02) pigeonFilm.currentTime = time;
-  }
+  scrubWalk(pigeonFilm, walk, !still && aboutTop < height * 0.5);
   how.classList.toggle('scroll-reveal', !still);
   const howDistance = -how.getBoundingClientRect().top / height;
   const howEntrance = Math.min(1, Math.max(0, (howDistance + 0.55) / 0.4));
@@ -376,11 +394,25 @@ function updateScroll() {
   faq.style.setProperty('--faq-entrance', String(stageProgress(faqDistance, -0.55, -0.15)));
   faq.style.setProperty('--faq-rise', String(stageProgress(faqDistance, 0.06, 0.48)));
   faqItems.forEach((item, index) => {
-    const start = 0.49 + index * 0.105;
-    const opacity = stageProgress(faqDistance, start, start + 0.19);
+    const start = 0.49 + index * 0.085;
+    const opacity = stageProgress(faqDistance, start, start + 0.14);
     item.style.setProperty('--faq-item-opacity', String(opacity));
     item.inert = opacity === 0;
   });
+  order.classList.toggle('scroll-reveal', !still);
+  const orderDistance = -order.getBoundingClientRect().top / height;
+  const orderWalk = stageProgress(orderDistance, 0.43, 0.96);
+  const cardOpacity = stageProgress(orderDistance, 0.96, 1.24);
+  order.style.setProperty('--order-entrance', String(stageProgress(orderDistance, -0.55, -0.15)));
+  order.style.setProperty('--order-rise', String(stageProgress(orderDistance, 0.06, 0.43)));
+  order.style.setProperty('--order-pigeon-opacity', String(stageProgress(orderDistance, 0.43, 0.53)));
+  order.style.setProperty('--order-walk', String(orderWalk));
+  order.style.setProperty('--order-card-opacity', String(cardOpacity));
+  const orderReady = cardOpacity === 1;
+  if (!orderReady && orderCard.classList.contains('is-ready')) resetOrderParallax();
+  orderCard.classList.toggle('is-ready', orderReady);
+  orderContent.inert = !orderReady;
+  scrubWalk(orderFilm, orderWalk, !still && orderDistance > -0.45);
   const landed = flightProgress === 1;
   brand.classList.toggle('landed', landed);
   brandButton.tabIndex = landed ? 0 : -1;
@@ -398,6 +430,7 @@ window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate);
 window.addEventListener('pageshow', requestScrollUpdate);
 pigeonFilm.addEventListener('loadedmetadata', requestScrollUpdate);
+orderFilm.addEventListener('loadedmetadata', requestScrollUpdate);
 reducedMotion.addEventListener('change', requestScrollUpdate);
 document.addEventListener('visibilitychange', () => {
   for (const video of clips.querySelectorAll('video')) {
