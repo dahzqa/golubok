@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru" class="opening">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Голубок</title>
+  <link rel="preload" href="assets/golubok.svg?v=4" as="image">
+  <link rel="preload" href="assets/golubok-small.svg?v=4" as="image">
+  <link rel="stylesheet" href="site.css?v=28">
+  <script src="site.js?v=28" defer></script>
+  <noscript><style>.opening .brand, html.opening .caption, html.opening .blur, html.opening .more { opacity: 1; visibility: visible; }</style></noscript>
+</head>
+<body>
+  <main>
+    <section class="intro" id="intro" aria-labelledby="brand">
+      <video class="intro-video" src="assets/hero-girl-and-pigeon.mp4" poster="assets/hero-girl-and-pigeon.jpg" autoplay muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <div class="blur" aria-hidden="true"></div>
+      <div class="brand">
+        <h1 id="brand" aria-label="Голубок">
+          <button class="brand-button" type="button" aria-label="Разделы сайта" aria-expanded="false" aria-controls="brand-menu" tabindex="-1">
+            <img class="brand-large" src="assets/golubok.svg?v=4" alt="">
+            <img class="brand-small" src="assets/golubok-small.svg?v=4" alt="" aria-hidden="true">
+          </button>
+        </h1>
+        <nav class="brand-menu" id="brand-menu" aria-label="Разделы сайта" hidden>
+          <a data-section="about">о продукте</a>
+          <a data-section="how">принцип работы</a>
+          <a data-section="benefits">преимущества</a>
+          <a data-section="faq">вопросы</a>
+          <a data-section="buy">купить</a>
+        </nav>
+      </div>
+      <p class="caption">персональный проводник</p>
+      <a class="more" href="#travel">
+        <span class="more-label">подробнее</span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="14" height="27" viewBox="0 0 14 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 1V25M1 19L7 25L13 19" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+    <section class="travel" id="travel" aria-labelledby="travel-heading">
+      <h2 class="travel-heading" id="travel-heading">путешествуй</h2>
+      <div class="travel-clips" aria-hidden="true"></div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="about-stage">
+        <h2 class="about-heading" id="about-heading">кто<br>такой<br>голубок?</h2>
+        <div class="about-details">
+          <video class="about-pigeon" data-src="assets/walk-white.mp4" poster="assets/walk.jpg" muted playsinline preload="auto" aria-label="Голубок шагает"></video>
+          <p class="about-copy">Голубок — это персональный проводник.<br> Он может отвести туда, где вы ещё не были.<br> Покажет новые места, даже если кажется,<br> что вы обошли уже весь город.</p>
+        </div>
+      </div>
+    </section>
+    <section class="how" id="how" aria-labelledby="how-heading">
+      <div class="how-stage">
+        <h2 class="how-heading" id="how-heading">как работает голубок?</h2>
+        <ol class="how-cards">
+          <li class="how-card">
+            <span class="how-number" aria-hidden="true">1}</span>
+            <p>Голубок чувствует места,<br> в которых вы никогда<br> не были, либо были,<br> но на этом месте<br> уже всё поменялось.</p>
+            <p>Голубка надо легонько<br> подпинывать ногами,<br> чтобы он начал свой путь.<br> Он адаптируется<br> под скорость ходьбы и идёт<br> в вашем темпе.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-number" aria-hidden="true">2}</span>
+            <p>После пинка Голубок будет<br> идти до ближайшего<br> поворота/развилки<br> или пешеходного перехода,<br> потом дождётся вашего<br> подтверждения желания<br> продолжить путь —<br> следующего пиночка.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-number" aria-hidden="true">3}</span>
+            <p>Голубка стоит легонько<br> подталкивать ногой,<br> при сильном пинке голубок<br> расстроится и грустно<br> медленно пойдёт своей<br> дорогой, но у вас<br> есть возможность<br> это исправить —<br> при следующем мягком<br> подталкивании его, помните,<br> что о чувствах голубка<br> не стоит забывать,<br> он ведь ваш друг проводник.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-number" aria-hidden="true">4}</span>
+            <p>Голубок изначально может<br> привести вас только к тому<br> месту, где вам открыты<br> двери, он чувствует это<br> Если вы не пойдёте<br> за Голубком он почувствует<br> это и через три минуты<br> прибежит к вам.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="steps" id="steps" aria-labelledby="steps-heading">
+      <div class="steps-stage">
+        <h2 class="steps-heading" id="steps-heading">по шагам</h2>
+        <div class="steps-memory">
+          <p class="steps-phrase" lang="en" aria-label="I am creating new memories">
+            <span aria-hidden="true">I <span class="steps-snapshot">(<img src="assets/memory-2.webp" alt="">)</span> am <span class="steps-snapshot">(<img src="assets/memory-1.webp" alt="">)</span> creating</span>
+            <span aria-hidden="true"><span class="steps-snapshot">(<img src="assets/memory-3.webp" alt="">)</span> new <span class="steps-snapshot">(<img src="assets/memory-4.webp" alt="">)</span> memories</span>
+          </p>
+          <img class="steps-pigeon" src="assets/pigeon-poster.webp" alt="Голубок">
+        </div>
+        <ol class="steps-list">
+          <li><span aria-hidden="true">1}</span>легонько пните Голубка</li>
+          <li><span aria-hidden="true">2}</span>следуйте за Голубком</li>
+          <li><span aria-hidden="true">3}</span>подтверждайте желание продолжить путь</li>
+          <li><span aria-hidden="true">4}</span>исследуйте новые места!</li>
+        </ol>
+      </div>
+    </section>
+    <section class="benefits" id="benefits" aria-labelledby="benefits-heading">
+      <div class="benefits-stage">
+        <h2 class="benefits-heading" id="benefits-heading">преимущества<br>голубка</h2>
+        <div class="benefits-list">
+          <details class="benefit disclosure" name="pigeon-benefits">
+            <summary>Открываешь новое в знакомом городе<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Голубок замечает места, мимо которых ты привыкла проходить, и предлагает туда свернуть.</p>
+          </details>
+          <details class="benefit disclosure" name="pigeon-benefits">
+            <summary>Идёшь в своём темпе, подстраивается под шаг<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Голубок подстраивается под твой шаг и ждёт на поворотах, пока ты решаешь, идти ли дальше.</p>
+          </details>
+          <details class="benefit disclosure" name="pigeon-benefits">
+            <summary>Попадаешь туда, где тебе рады<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Голубок ведёт только туда, где дверь открыта и люди готовы тебя принять.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-stage">
+        <h2 class="faq-heading" id="faq-heading">частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item disclosure" name="pigeon-faq">
+            <summary>Голубок не приведёт меня в место, где меня не ждут?<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Нет, Голубок не посчитает открытой для меня. «Двери для вас открыты» включают в себя все смыслы словосочетания, во-первых буквально, Голубок не приведёт вас к запертой двери, только к открытой. Во-вторых, только к той двери где Вас ждут, либо будут не против вашего присутствия.</p>
+          </details>
+          <details class="faq-item disclosure" name="pigeon-faq">
+            <summary>Голубок читает мои мысли?<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Нет, он чувствует места, к личным мыслям у него нет доступа. Голубок знает о вас многое, но ваши тайны и секреты он никогда не тронет, в первую очередь он будет относиться к Вам как к другу.</p>
+          </details>
+          <details class="faq-item disclosure" name="pigeon-faq">
+            <summary>С какой скоростью он идёт? Я догоню?<span class="benefit-toggle" aria-hidden="true"></span></summary>
+            <p>Голубок подстраивается под вашу скорость и идёт в Вашем темпе, но если Вы сильно его пнёте он расстроится и грустно медленно пойдёт своей дорогой. Вы проектировали походку голубя, голубь спроектировал Вашу.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
