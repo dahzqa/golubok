@@ -310,10 +310,10 @@ html:not(.more-ready) .more { visibility: hidden; }
   background: #fff;
 }
 .steps-heading {
+  --steps-title-top: 4%;
   position: absolute;
-  top: calc(var(--screen) * (.5 - .49 * var(--steps-rise, 1)));
-  left: calc(50% - 49.7% * var(--steps-rise, 1));
-  translate: calc(-50% * (1 - var(--steps-rise, 1))) calc(-50% * (1 - var(--steps-rise, 1)));
+  top: calc(28% + (var(--steps-title-top) - 28%) * var(--steps-rise, 1));
+  left: .3%;
   font: 300 min(11vw, 23svh) / 1 "Helvetica Neue", Helvetica, Arial, sans-serif;
   letter-spacing: -.06em;
   white-space: nowrap;
@@ -345,6 +345,7 @@ html:not(.more-ready) .more { visibility: hidden; }
   margin-inline: .12em;
 }
 .steps-snapshot img { width: .87em; height: .66em; object-fit: cover; }
+.steps-memory.is-typing .steps-character:not(.is-typed) { visibility: hidden; }
 .steps-pigeon {
   position: absolute;
   width: 22.5vw;
@@ -375,7 +376,7 @@ html:not(.more-ready) .more { visibility: hidden; }
   height: calc(var(--screen) * 1.14);
 }
 .benefits-stage {
-  --benefits-title-top: -1%;
+  --benefits-title-top: 1.5%;
   --benefits-title-right: 4%;
   position: sticky;
   top: 0;
@@ -474,12 +475,12 @@ html:not(.more-ready) .more { visibility: hidden; }
   position: sticky;
   top: 0;
   min-height: var(--screen);
-  padding: calc(var(--screen) * .255) 1.4% 8%;
+  padding: calc(var(--screen) * .28) 1.4% 8%;
   background: #fff;
 }
 .faq-heading {
   position: absolute;
-  top: calc(var(--screen) * (.5 - .47 * var(--faq-rise, 1)));
+  top: calc(var(--screen) * (.5 - .445 * var(--faq-rise, 1)));
   left: .28%;
   translate: 0 calc(-50% * (1 - var(--faq-rise, 1)));
   font: 300 min(11.45vw, 22svh) / 1 "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -551,15 +552,15 @@ html:not(.more-ready) .more { visibility: hidden; }
   .about-copy { top: 12%; left: 6%; width: 88%; font-size: clamp(16px, 4vw, 23px); }
   .about-copy br { display: none; }
   .benefits-stage {
-    --benefits-title-top: 9%;
+    --benefits-title-top: 11.5%;
     --benefits-title-right: 6%;
-    padding: calc(var(--screen) * .34) 6% 12%;
+    padding: calc(var(--screen) * .365) 6% 12%;
   }
   .benefits-stage::before { background-position: 43% center; }
   .benefits-heading { font-size: 14.5vw; }
   .benefit summary { min-height: 60px; }
   .steps-heading {
-    top: calc(var(--screen) * (.5 - .42 * var(--steps-rise, 1)));
+    --steps-title-top: 11%;
     font-size: 16vw;
   }
   .steps-memory { top: 38%; }
@@ -572,7 +573,7 @@ html:not(.more-ready) .more { visibility: hidden; }
     gap: 16px 12px;
   }
   .steps-list li { position: static; width: auto; font-size: 14px; }
-  .faq-stage { padding: calc(var(--screen) * .23) 4% 9%; }
+  .faq-stage { padding: calc(var(--screen) * .255) 4% 9%; }
   .faq-heading { left: 4%; font-size: 13.5vw; }
   .faq-item summary { padding-right: .4em; }
 }

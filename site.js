@@ -15,6 +15,27 @@ const how = document.querySelector('.how');
 const howGrid = how.querySelector('.how-cards');
 const howCards = [...howGrid.querySelectorAll('.how-card')];
 const steps = document.querySelector('.steps');
+const stepsMemory = steps.querySelector('.steps-memory');
+const stepsFilm = stepsMemory.querySelector('video');
+const stepsCharacters = [];
+for (const line of stepsMemory.querySelectorAll('.steps-phrase > span')) {
+  for (const part of [...line.childNodes]) {
+    if (part.nodeType === Node.ELEMENT_NODE) {
+      part.classList.add('steps-character');
+      stepsCharacters.push(part);
+      continue;
+    }
+
+    part.replaceWith(...Array.from(part.textContent, character => {
+      if (!character.trim()) return document.createTextNode(character);
+      const span = document.createElement('span');
+      span.className = 'steps-character';
+      span.textContent = character;
+      stepsCharacters.push(span);
+      return span;
+    }));
+  }
+}
 const stepItems = [...steps.querySelectorAll('.steps-list li')];
 const benefits = document.querySelector('.benefits');
 const benefitsStage = benefits.querySelector('.benefits-stage');
@@ -23,6 +44,44 @@ const faq = document.querySelector('.faq');
 const faqItems = [...faq.querySelectorAll('.faq-item')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+let stepsPlaybackActive = false;
+let stepsTypingTimer;
+let typedCharacters = 0;
+
+function typeStepsPhrase() {
+  if (typedCharacters === stepsCharacters.length) {
+    stepsCharacters.forEach(character => character.classList.remove('is-typed'));
+    typedCharacters = 0;
+  } else {
+    stepsCharacters[typedCharacters].classList.add('is-typed');
+    typedCharacters += 1;
+  }
+  const delay = typedCharacters === stepsCharacters.length ? 2200 : 110;
+  stepsTypingTimer = setTimeout(typeStepsPhrase, delay);
+}
+
+function setStepsPlayback(active) {
+  if (stepsPlaybackActive === active) return;
+  stepsPlaybackActive = active;
+  stepsMemory.classList.toggle('is-typing', active);
+
+  if (!active) {
+    clearTimeout(stepsTypingTimer);
+    stepsFilm.pause();
+    stepsCharacters.forEach(character => character.classList.remove('is-typed'));
+    typedCharacters = 0;
+    return;
+  }
+
+  if (!stepsFilm.hasAttribute('src')) {
+    const useHevc = navigator.vendor === 'Apple Computer, Inc.' &&
+      stepsFilm.canPlayType('video/mp4; codecs="hvc1"');
+    stepsFilm.src = useHevc ? stepsFilm.dataset.hevc : stepsFilm.dataset.webm;
+  }
+  stepsFilm.play().catch(() => {});
+  typeStepsPhrase();
+}
 
 benefitsStage.addEventListener('pointermove', event => {
   if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
@@ -293,10 +352,13 @@ function updateScroll() {
   const stageProgress = (distance, start, end) => still ? 1 :
     Math.min(1, Math.max(0, (distance - start) / (end - start)));
   steps.classList.toggle('scroll-reveal', !still);
-  const stepsDistance = -steps.getBoundingClientRect().top / height;
+  const stepsBounds = steps.getBoundingClientRect();
+  const stepsDistance = -stepsBounds.top / height;
+  const memoryOpacity = stageProgress(stepsDistance, 0.46, 0.65);
   steps.style.setProperty('--steps-entrance', String(stageProgress(stepsDistance, -0.55, -0.15)));
   steps.style.setProperty('--steps-rise', String(stageProgress(stepsDistance, 0.06, 0.46)));
-  steps.style.setProperty('--steps-memory', String(stageProgress(stepsDistance, 0.46, 0.65)));
+  steps.style.setProperty('--steps-memory', String(memoryOpacity));
+  setStepsPlayback(!still && !document.hidden && memoryOpacity > 0 && stepsBounds.bottom > height * 0.6);
   stepItems.forEach((item, index) => {
     const start = 0.66 + index * 0.13;
     item.style.setProperty('--step-opacity', String(stageProgress(stepsDistance, start, start + 0.18)));
